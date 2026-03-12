@@ -1,0 +1,23 @@
+generator client {
+  provider        = "prisma-client"
+  output          = "../src/generated/prisma"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Song {
+  uid              Int     @id @default(autoincrement())
+  tapeNumber       Int
+  title            String
+  year             Int
+  artist           String
+  album            String
+  originalSongName String?
+  filePath         String
+  notes            String?
+
+  @@map("songs")
+}

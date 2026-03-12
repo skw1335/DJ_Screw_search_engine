@@ -1,0 +1,145 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0e0e0e;
+  color: #e0e0e0;
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 16px 80px;
+}
+
+/* Header */
+
+.header {
+  padding: 60px 0 40px;
+  text-align: center;
+}
+
+.title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+}
+
+.title-sub {
+  color: #888;
+  font-weight: 400;
+}
+
+.subtitle {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Search */
+
+.search-form {
+  margin-top: 32px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 1.1rem;
+  background: #1a1a1a;
+  border: 1px solid #2e2e2e;
+  border-radius: 8px;
+  color: #e0e0e0;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-input::placeholder {
+  color: #444;
+}
+
+.search-input:focus {
+  border-color: #555;
+}
+
+/* Results */
+
+.results {
+  margin-top: 8px;
+}
+
+.status {
+  text-align: center;
+  color: #555;
+  margin-top: 48px;
+  font-size: 0.95rem;
+}
+
+.result-count {
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 16px;
+}
+
+/* Song cards */
+
+.song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.song-card {
+  background: #161616;
+  border: 1px solid #222;
+  border-radius: 8px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.15s;
+}
+
+.song-card:hover {
+  border-color: #333;
+}
+
+.song-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.song-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f0f0f0;
+}
+
+.song-artist {
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.song-meta {
+  font-size: 0.8rem;
+  color: #555;
+}
+
+/* Audio player */
+
+.audio-player {
+  width: 100%;
+  height: 36px;
+  accent-color: #888;
+}
+
+.audio-player::-webkit-media-controls-panel {
+  background: #1e1e1e;
+}

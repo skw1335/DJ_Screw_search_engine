@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+DJScrewD/
+
+/src/generated/prisma
+
+# tools build artifacts and large binaries
+tools/whisper/
+tools/identifier/build/
+tools/identifier/results*.json
+
