@@ -45,16 +45,31 @@ const results: Result[] = JSON.parse(raw);
 
 interface Mismatch extends Result {
   titleOverlap: number;
+  artistOverlap: number;
 }
 
 const mismatches: Mismatch[] = [];
 const matches:    Result[]   = [];
+const skipped:    Result[]   = [];
 
 for (const r of results) {
-  const overlap = wordOverlap(r.title, r.identified_title);
+  // Skip songs with no useful metadata
+  if (r.artist === 'Unknown' || r.title === 'Unknown' || r.title === 'Freestyle') {
+    skipped.push(r);
+    continue;
+  }
 
-  if (overlap < 0.6) {
-    mismatches.push({ ...r, titleOverlap: overlap });
+  const artistOverlap = wordOverlap(r.artist, r.identified_artist);
+  const titleOverlap  = wordOverlap(r.title,  r.identified_title);
+
+  // Genius returned a different artist entirely — wrong song, discard
+  if (artistOverlap < 0.3) {
+    skipped.push(r);
+    continue;
+  }
+
+  if (titleOverlap < 0.6) {
+    mismatches.push({ ...r, titleOverlap, artistOverlap });
   } else {
     matches.push(r);
   }
@@ -65,12 +80,13 @@ mismatches.sort((a, b) => a.titleOverlap - b.titleOverlap);
 console.log(`Total results:  ${results.length}`);
 console.log(`Likely renamed: ${mismatches.length}`);
 console.log(`Likely same:    ${matches.length}`);
+console.log(`Skipped:        ${skipped.length}`);
 console.log('\n--- POSSIBLE RENAMES (lowest overlap first) ---\n');
 
 for (const r of mismatches) {
   console.log(`[uid ${r.uid}] ${r.artist} — "${r.title}"`);
   console.log(`         Genius: "${r.identified_artist} - ${r.identified_title}"`);
-  console.log(`         overlap: ${(r.titleOverlap * 100).toFixed(0)}%   album: ${r.album}`);
+  console.log(`         overlap: title=${(r.titleOverlap * 100).toFixed(0)}%  artist=${(r.artistOverlap * 100).toFixed(0)}%   album: ${r.album}`);
   console.log();
 }
 

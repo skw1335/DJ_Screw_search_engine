@@ -75,16 +75,32 @@ GeniusResult genius_search(const std::string& artist, const std::string& title,
         return empty;
     }
 
-    // Navigate to the first actual search result to avoid picking up
-    // stray "title"/"name" fields from metadata elsewhere in the response.
-    auto hits_pos   = response.find("\"hits\":[");
-    auto result_pos = response.find("\"result\":", hits_pos);
-    if (hits_pos == std::string::npos || result_pos == std::string::npos) return empty;
+    // Genius returns mixed hit types (songs, articles, lists, etc.)
+    // Find the first hit explicitly typed as "song".
+    auto hits_pos = response.find("\"hits\":[");
+    if (hits_pos == std::string::npos) return empty;
+
+    // Walk through hits looking for "type":"song"
+    size_t search_from = hits_pos;
+    size_t result_pos  = std::string::npos;
+    while (true) {
+        auto type_pos = response.find("\"type\":\"song\"", search_from);
+        if (type_pos == std::string::npos) break;
+        // Make sure this "type":"song" is at the hit level (before "result":)
+        // by finding the "result": that follows it
+        auto rp = response.find("\"result\":", type_pos);
+        if (rp != std::string::npos) {
+            result_pos = rp;
+            break;
+        }
+        search_from = type_pos + 1;
+    }
+
+    if (result_pos == std::string::npos) return empty;
 
     GeniusResult result;
     result.title  = json_str_from(response, "title",        result_pos);
-    // "artist_names" is a flat string on the result object — simpler than
-    // navigating into the nested "primary_artist":{"name":...} structure.
     result.artist = json_str_from(response, "artist_names", result_pos);
+    result.url    = json_str_from(response, "url",          result_pos);
     return result;
 }

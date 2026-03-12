@@ -4,6 +4,7 @@
 struct GeniusResult {
     std::string title;
     std::string artist;
+    std::string url;
 };
 
 // Search Genius for a song by artist + title.

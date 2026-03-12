@@ -18,8 +18,10 @@ struct Result {
     std::string title;
     std::string artist;
     std::string album;
+    std::string filePath;
     std::string identified_title;
     std::string identified_artist;
+    std::string genius_url;
 };
 
 static std::mutex              queue_mutex;
@@ -75,12 +77,14 @@ static void write_json(const std::string& path, const std::vector<Result>& res) 
     for (size_t i = 0; i < res.size(); i++) {
         const auto& r = res[i];
         f << "  {\n"
-          << "    \"uid\": "               << r.uid                              << ",\n"
-          << "    \"artist\": \""          << json_escape(r.artist)              << "\",\n"
-          << "    \"title\": \""           << json_escape(r.title)               << "\",\n"
-          << "    \"album\": \""           << json_escape(r.album)               << "\",\n"
-          << "    \"identified_artist\": \"" << json_escape(r.identified_artist) << "\",\n"
-          << "    \"identified_title\": \"" << json_escape(r.identified_title)   << "\"\n"
+          << "    \"uid\": "                 << r.uid                              << ",\n"
+          << "    \"artist\": \""            << json_escape(r.artist)              << "\",\n"
+          << "    \"title\": \""             << json_escape(r.title)               << "\",\n"
+          << "    \"album\": \""             << json_escape(r.album)               << "\",\n"
+          << "    \"filePath\": \""          << json_escape(r.filePath)            << "\",\n"
+          << "    \"identified_artist\": \"" << json_escape(r.identified_artist)   << "\",\n"
+          << "    \"identified_title\": \""  << json_escape(r.identified_title)    << "\",\n"
+          << "    \"genius_url\": \""        << json_escape(r.genius_url)          << "\"\n"
           << "  }" << (i + 1 < res.size() ? "," : "") << "\n";
     }
     f << "]\n";
@@ -117,7 +121,7 @@ static void worker(const Config& cfg) {
         {
             std::lock_guard<std::mutex> lock(results_mutex);
             results.push_back({ song.uid, song.title, song.artist, song.album,
-                                genius.title, genius.artist });
+                                song.filePath, genius.title, genius.artist, genius.url });
         }
     }
 }
